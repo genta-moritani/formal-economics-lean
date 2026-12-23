@@ -1,0 +1,9 @@
+# Preserve the frozen source and configuration bytes across platforms.
+* text=auto
+*.lean -text
+**/lean-toolchain -text
+**/lakefile.toml -text
+**/lake-manifest.json -text
+*.md text eol=lf
+*.cff text eol=lf
+*.txt text eol=lf

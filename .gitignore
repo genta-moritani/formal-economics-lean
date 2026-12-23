@@ -1,0 +1,29 @@
+# Lean / Lake generated artifacts
+.lake/
+.elan/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.trace
+/build/
+
+# Local environments, caches and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+*.swp
+*.tmp
+*.log
+
+# Private research materials and non-distributed source copies
+*.pdf
+*.PDF
+*.zip
+*.bundle
+/reference/
+/audit/
+/publication_review.md

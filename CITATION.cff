@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using this metadata."
+title: "Formal Economics in Lean 4"
+type: software
+authors:
+  - family-names: Moritani
+    given-names: Genta
+version: "0.1.0"
+abstract: "Formalization, verification, and extension of economic theory in Lean 4, including Ricardian comparative advantage and a structural audit of Fisher's static quantity theory."
+keywords:
+  - formal economics
+  - Lean 4
+  - monetary theory
+  - comparative advantage
+  - quantity theory of money
+  - formal verification
+
+license: Apache-2.0
