@@ -3,7 +3,7 @@
 Formalization, verification, and extension of economic theory in Lean 4, with an emphasis on monetary theory, assumptions, and information preservation.
 
 **Author:** Genta Moritani  
-**Status:** Research software; initial release candidate (v0.1.0)
+**Status:** Research software; released version v0.2.0
 
 ## Research objectives
 
@@ -13,17 +13,44 @@ This repository uses formal proof to examine economic theories: to reconstruct s
 
 | Project | Scope | Audited theorem declarations |
 |---|---|---:|
-| [ComparativeAdvantage](ComparativeAdvantage/) | Two-country, two-good Ricardian comparative advantage | 7 |
+| [ComparativeAdvantage](ComparativeAdvantage/) | Ricardian trade, production, welfare, compensation and finite-country finite-good extensions | 198 |
 | [MonetaryTheory](MonetaryTheory/) | Fisher's static equation of exchange, quantity theory, aggregation and assumption audits | 77 |
-| **Total** | | **84** |
+| **Total** | | **275** |
 
 Counts refer to the research declarations with explicit axiom checks, excluding a preliminary build-test theorem. They do not count independent discoveries.
 
-### Ricardian comparative advantage
+### Ricardian trade theory
 
-The model establishes an equivalence between strict comparative advantage and the existence of an interior relative price, and shows conditional gains in importable quantities per unit of labor. It does not establish equilibrium prices, actual trade, or welfare improvements.
+The project provides a machine-verified mathematical foundation
+for Ricardian trade theory, making assumptions, logical consequences
+and theoretical extensions explicit and independently checkable.
 
-See [Ricardo: model, theorems and limitations](docs/RICARDO.md).
+The original two-country, two-good model is extended to cover:
+
+- Strict and weak gains from exchange and boundary conditions.
+- Labor endowments and production possibility sets.
+- Feasible trade and consumption allocations.
+- Relative prices, wages and production-value maximization.
+- Conditional welfare improvements and weak Pareto efficiency.
+- Balanced income transfers and conditional compensation.
+- Finite-country, finite-good production models.
+- Formal reduction of selected generalized constructions to
+  the original two-country, two-good setting.
+
+The project contains 198 audited research theorem declarations
+and 183 regression examples.
+
+This is a modern mathematical reconstruction and extension of
+Ricardian trade theory, not a claim that every formalized result
+was originally stated by Ricardo.
+
+The results do not establish general equilibrium existence,
+endogenous international price formation or unconditional
+welfare gains from trade.
+
+See [Ricardian model and results](docs/RICARDO.md),
+[theorem inventory](docs/RICARDO_THEOREMS.md), and
+[assumptions and scope](docs/RICARDO_ASSUMPTIONS.md).
 
 ### Fisher's quantity theory
 
@@ -57,9 +84,28 @@ See [verification instructions](docs/VERIFICATION.md) for explicit module and ax
 
 ## Research status and scope
 
-The Fisher baseline was frozen on 2026-12-01. Both projects were locally rebuilt and audited on 2026-12-23. The recorded dependencies of the 84 audited declarations are limited to Lean's standard foundational axioms; no `sorryAx` was reported. The repository retains the frozen research source bytes, including four empty monetary-theory placeholders that are not implemented research modules.
+The monetary-theory baseline was frozen on 2026-12-01 and
+locally rebuilt and audited on 2026-12-23. Its 77 audited
+research declarations and original source files are retained.
 
-The work is AI-assisted. The author is responsible for the research claims, interpretation and released artifacts. Formal correctness is relative to the encoded definitions and assumptions; it is not independent peer review, a proof of empirical validity, or a guarantee of novelty.
+The Ricardian extension was developed and locally verified
+on 2026-12-30. Its 198 audited declarations depend only on
+standard Lean foundational axioms. The modular release
+build completed successfully with known warnings.
+
+The combined inventory comprises 275 audited research
+declarations, excluding preliminary build-test declarations.
+All 275 declarations were re-audited on 2026-12-30
+after rebuilding both projects from a separate copy of
+the public source snapshot. Dependency caches were reused,
+but previously compiled research modules were not.
+
+The work is AI-assisted. The author is responsible for the
+research claims, interpretation and released artifacts.
+
+Formal correctness is relative to encoded definitions and
+assumptions. It is not independent peer review, proof of
+empirical validity or a guarantee of scholarly novelty.
 
 ## Citation and licensing
 

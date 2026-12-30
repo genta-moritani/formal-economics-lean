@@ -1,39 +1,155 @@
-# Ricardian comparative advantage
+# Ricardian trade theory
 
-## Model and research question
+## Research objective
 
-In a two-country (A, B), two-good (X, Y) Ricardian model, what is the logical relationship between strict comparative advantage and mutually beneficial terms of trade?
+This project reconstructs and extends the mathematical
+structure of Ricardian trade theory in Lean 4.
 
-Let `aX`, `aY`, `bX`, `bY` be strictly positive real unit labor requirements. Let `p` denote the quantity of Y exchanged for one unit of X. The opportunity costs of X are `aX/aY` and `bX/bY`. Absolute advantage compares labor requirements for the same good; comparative advantage compares opportunity costs.
+Its purpose is to provide a cumulative and verifiable
+research foundation rather than merely reproduce
+standard textbook propositions.
 
-The model defines mutually beneficial terms of trade as `aX/aY < p < bX/bY`. At such a price, each country can obtain more of its import good per unit of labor through the stipulated exchange than through direct production.
+## Baseline model
 
-## Theorem inventory
+Countries A and B produce goods X and Y using strictly
+positive real unit labor requirements aX, aY, bX and bY.
 
-The declarations are in [Ricardian.lean](../ComparativeAdvantage/ComparativeAdvantage/Ricardian.lean), using the definitions in [Basic.lean](../ComparativeAdvantage/ComparativeAdvantage/Basic.lean).
+The relative price p denotes units of Y per unit of X.
 
-| ID | Declaration | Result |
-|---|---|---|
-| T01 | `comparativeAdvantage_equiv` | The ratio inequality is equivalent to the cross-product inequality under positive denominators. |
-| T02 | `reciprocalComparativeAdvantage` | A's strict comparative advantage in X implies B's strict comparative advantage in Y. |
-| T03 | `existsMutuallyBeneficialTermsOfTrade` | An interior relative price exists; the arithmetic mean is an explicit witness. |
-| T04 | `comparativeAdvantage_of_exists_termsOfTrade` | Existence of an interior price implies strict comparative advantage. |
-| T05 | `comparativeAdvantage_iff_exists_termsOfTrade` | Strict comparative advantage is equivalent to existence of an interior price. |
-| T06 | `countryLevelGainsFromExchange` | At an admissible price, `p/aX > 1/aY` and `1/(bY*p) > 1/bX`. |
-| T07 | `noMutuallyBeneficialTermsOfTrade_of_equalOpportunityCosts` | Equal opportunity costs exclude an interior price satisfying both strict inequalities. |
+Strict comparative advantage of A in X is expressed as:
 
-## Assumptions and dependencies
+    aX / aY < bX / bY
 
-T01 uses positive denominators. T02 additionally uses positivity of the reciprocal-ratio denominators. T03 and T04 rely on order properties; T05 combines them. T06 uses the four positive labor requirements and the price inequalities, deriving positivity of the price from its lower bound. T07 follows from equality of opportunity costs and strict order. The model's positive-coefficient domain is stronger than the mathematical requirements of some individual order-theoretic arguments.
+Strictly mutually beneficial terms of trade satisfy:
 
-## Interpretation and limitations
+    aX / aY < p < bX / bY
 
-The result is a conditional comparison of physical quantities per unit of labor at an exogenous relative price. The model does not include labor endowments, demand, preferences, full employment, market clearing, endogenous price formation, transportation costs, monetary settlement, actual trade, complete specialization, distributional effects or aggregate welfare.
+The original seven theorems establish the relevant
+order-theoretic equivalences and conditional physical
+gains from exchange.
 
-This is a modern formal reconstruction of the classical Ricardian model, not a line-by-line formalization of a specified edition of Ricardo's text. No claim of priority or novelty is made for the standard propositions.
+## Extended research program
 
-Potential extensions include weak comparative advantage, labor endowments, production possibilities, consumption and utility, and conditions for equilibrium. These are not implemented claims.
+| Module | Research scope | Theorems |
+|---|---|---:|
+| Ricardian | Baseline comparative advantage | 7 |
+| ExchangeGains | Converse and equivalence results | 3 |
+| BoundaryConditions | Weak gains and boundary cases | 18 |
+| Production | Labor constraints and production frontiers | 18 |
+| TradeAllocation | Feasible production and consumption | 32 |
+| PricesAndWages | Cost support and value maximization | 32 |
+| Welfare | Dominance, budgets and conditional efficiency | 32 |
+| Compensation | Finite households and balanced transfers | 24 |
+| FiniteEconomy | Finite countries and goods | 8 |
+| InternationalCosts | Pairwise cost and wage conditions | 8 |
+| ProductionOptimization | Finite production maximization | 8 |
+| TwoCountryReduction | Correspondence with the baseline model | 8 |
+| Total | | 198 |
 
-## Verification
+## Principal mathematical results
 
-Seven research theorem declarations were checked with `#print axioms`. See [VERIFICATION.md](VERIFICATION.md). The separate preliminary theorem in the library entry point is not counted among the seven.
+### Exchange and production
+
+Strict comparative advantage is equivalent to the
+existence of an admissible relative price yielding
+strict physical import gains for both countries.
+
+Weak gains, equality cases and endpoint behavior are
+also characterized.
+
+Labor-constrained production sets are constructed and
+their geometric and efficiency properties established
+under the stated assumptions.
+
+### Trade allocations
+
+Production and net imports determine consumption.
+Physical conservation is distinguished from value balance.
+
+Under appropriate labor endowments and admissible
+relative prices, feasible specialized trade allocations
+can be constructed explicitly.
+
+Consumption outside domestic production possibilities
+is distinguished from preference-based welfare gains.
+
+### Prices and wages
+
+Admissible relative prices are connected to unit labor
+costs, relative wages and specialization incentives.
+
+At suitable prices, specialized production maximizes
+production value under the encoded labor constraints.
+
+These are conditional support results, not a general
+equilibrium existence theorem.
+
+### Welfare and compensation
+
+Preference assumptions are introduced explicitly.
+
+Conditional improvements are established through
+componentwise bundle dominance.
+
+The project also formalizes budget constraints,
+consumer optimality and conditional weak Pareto
+efficiency.
+
+Finite-household compensation results distinguish
+domestically balanced transfers from global balance.
+
+Aggregate income coverage provides conditions for
+balanced compensation. Welfare conclusions require
+the stated affordability and optimization assumptions.
+
+### Finite-country, finite-good models
+
+The generalized model uses finite sets of countries
+and goods with positive labor coefficients and
+nonnegative labor endowments.
+
+Pairwise comparative advantage is connected to
+relative wage intervals and cost advantages.
+
+Production-value maximizers are constructed under
+the stated finite-model assumptions.
+
+Selected production and valuation constructions are
+formally related to the baseline two-good model.
+
+## Historical and theoretical interpretation
+
+The project is a modern mathematical reconstruction
+and extension of Ricardian trade theory.
+
+It does not assert that all formalized propositions
+were explicitly stated by David Ricardo.
+
+The formal framework provides a basis for distinguishing
+logical consequences of existing assumptions from
+extensions requiring additional assumptions or
+model structure.
+
+No new historical attribution or priority claim
+is established by the formal proofs.
+
+## Limitations
+
+The project does not establish:
+
+- General equilibrium existence.
+- Endogenous determination of international prices.
+- Simultaneous global specialization from pairwise
+  comparative advantage alone.
+- Unconditional welfare improvements for all households.
+- Complete formalizations of general gains-from-trade
+  theorems.
+- Empirical validity or historical novelty.
+
+## Verification and further documentation
+
+- [Theorem inventory](RICARDO_THEOREMS.md)
+- [Assumptions and scope](RICARDO_ASSUMPTIONS.md)
+- [Verification and reproducibility](VERIFICATION.md)
+
+The original Ricardian theorem source files are retained.
